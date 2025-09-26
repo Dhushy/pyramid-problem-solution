@@ -1,0 +1,60 @@
+// a project definition to import
+
+// Task 1: UPDATED build.gradle for JDK 21
+// Explanation of changes made and why:
+
+// ORIGINAL ISSUES:
+// 1. Used deprecated 'apply plugin' syntax
+// 2. Used 'jcenter()' repository (deprecated since 2021)
+// 3. Used 'mainClassName' (deprecated in newer Gradle)
+// 4. Included unnecessary hamcrest-core dependency
+// 5. No Java version specified
+
+// build.gradle (CORRECTED for JDK 21)
+plugins {
+    id 'java'
+    id 'application'
+}
+
+// CHANGE 1: Set Java version to 21 (my current java version)
+// This tells Gradle to compile with Java 21 features and target Java 21
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+// CHANGE 2: Use mavenCentral() instead of jcenter()
+// jcenter() was deprecated
+repositories {
+    mavenCentral()
+}
+
+// CHANGE 3: Cleaned up dependencies
+// Removed redundant hamcrest-core (included in hamcrest)
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+}
+
+// CHANGE 4: Updated application configuration
+// 'mainClassName' is deprecated, use 'mainClass'
+// Set to YourProgram since that's the final implementation
+application {
+    mainClass = 'com.ncr.test.pyramid.YourProgram'
+}
+
+// OPTIONAL: Custom tasks to run different programs
+task runNaiveSolver(type: JavaExec) {
+    group = 'application'
+    description = 'Run OurProgram (NaivePyramidSolver)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ncr.test.pyramid.OurProgram'
+}
+
+task runYourSolver(type: JavaExec) {
+    group = 'application'
+    description = 'Run YourProgram (YourSolver)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ncr.test.pyramid.YourProgram'
+}

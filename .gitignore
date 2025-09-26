@@ -1,0 +1,16 @@
+# Java/Gradle ignores 
+
+# Gradle build files
+.gradle/
+build/
+
+# IntelliJ IDEA files
+.idea/
+*.iml
+*.iws
+out/
+
+# Large files
+*.hprof
+*.log
+*.tmp
